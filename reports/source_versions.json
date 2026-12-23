@@ -1,0 +1,12 @@
+{
+  "X-VLA": {
+    "source_archive_sha256": "019271aa25f3888d7c1068af5427865944e6d4075ac1921edb0f04073666dc00",
+    "source": "https://github.com/2toinf/X-VLA",
+    "commit": "e43cebae92628eb667f4c8b273bffd85e0127c0f"
+  },
+  "LIBERO": {
+    "source_archive_sha256": "12971510ca0a0f28ba5827fbac1121f687b3885667a9766406a2558d35f9b4a0",
+    "source": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "git_tree": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+  }
+}

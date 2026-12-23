@@ -1,0 +1,10 @@
+diff --git a/libero/libero/benchmark/__init__.py b/libero/libero/benchmark/__init__.py
+index 2b833d0..60dbdf0 100644
+--- a/libero/libero/benchmark/__init__.py
++++ b/libero/libero/benchmark/__init__.py
+@@ -163,3 +163,4 @@ class Benchmark(abc.ABC):
+         )
+-        init_states = torch.load(init_states_path)
++        # These NumPy initial states ship with the pinned upstream LIBERO source.
++        init_states = torch.load(init_states_path, weights_only=False)
+         return init_states

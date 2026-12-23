@@ -1,0 +1,1199 @@
+{
+  "seed": 42,
+  "split_unit": "complete trajectory",
+  "episodes": [
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_0.hdf5",
+      "frames": 167,
+      "image_frames": [
+        167,
+        167
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_1.hdf5",
+      "frames": 149,
+      "image_frames": [
+        149,
+        149
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_10.hdf5",
+      "frames": 152,
+      "image_frames": [
+        152,
+        152
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_11.hdf5",
+      "frames": 171,
+      "image_frames": [
+        171,
+        171
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_12.hdf5",
+      "frames": 154,
+      "image_frames": [
+        154,
+        154
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_13.hdf5",
+      "frames": 143,
+      "image_frames": [
+        143,
+        143
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_14.hdf5",
+      "frames": 154,
+      "image_frames": [
+        154,
+        154
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_15.hdf5",
+      "frames": 173,
+      "image_frames": [
+        173,
+        173
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_16.hdf5",
+      "frames": 147,
+      "image_frames": [
+        147,
+        147
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_17.hdf5",
+      "frames": 167,
+      "image_frames": [
+        167,
+        167
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_18.hdf5",
+      "frames": 144,
+      "image_frames": [
+        144,
+        144
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_19.hdf5",
+      "frames": 149,
+      "image_frames": [
+        149,
+        149
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_21.hdf5",
+      "frames": 162,
+      "image_frames": [
+        162,
+        162
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_22.hdf5",
+      "frames": 153,
+      "image_frames": [
+        153,
+        153
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_23.hdf5",
+      "frames": 158,
+      "image_frames": [
+        158,
+        158
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_24.hdf5",
+      "frames": 150,
+      "image_frames": [
+        150,
+        150
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_25.hdf5",
+      "frames": 177,
+      "image_frames": [
+        177,
+        177
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_26.hdf5",
+      "frames": 156,
+      "image_frames": [
+        156,
+        156
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_28.hdf5",
+      "frames": 151,
+      "image_frames": [
+        151,
+        151
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_29.hdf5",
+      "frames": 164,
+      "image_frames": [
+        164,
+        164
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_3.hdf5",
+      "frames": 154,
+      "image_frames": [
+        154,
+        154
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_30.hdf5",
+      "frames": 161,
+      "image_frames": [
+        161,
+        161
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_31.hdf5",
+      "frames": 164,
+      "image_frames": [
+        164,
+        164
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_32.hdf5",
+      "frames": 152,
+      "image_frames": [
+        152,
+        152
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_33.hdf5",
+      "frames": 144,
+      "image_frames": [
+        144,
+        144
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_34.hdf5",
+      "frames": 164,
+      "image_frames": [
+        164,
+        164
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_35.hdf5",
+      "frames": 175,
+      "image_frames": [
+        175,
+        175
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_36.hdf5",
+      "frames": 151,
+      "image_frames": [
+        151,
+        151
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_37.hdf5",
+      "frames": 158,
+      "image_frames": [
+        158,
+        158
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_38.hdf5",
+      "frames": 164,
+      "image_frames": [
+        164,
+        164
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_39.hdf5",
+      "frames": 165,
+      "image_frames": [
+        165,
+        165
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_4.hdf5",
+      "frames": 178,
+      "image_frames": [
+        178,
+        178
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_40.hdf5",
+      "frames": 155,
+      "image_frames": [
+        155,
+        155
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_41.hdf5",
+      "frames": 156,
+      "image_frames": [
+        156,
+        156
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_42.hdf5",
+      "frames": 153,
+      "image_frames": [
+        153,
+        153
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_43.hdf5",
+      "frames": 146,
+      "image_frames": [
+        146,
+        146
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_44.hdf5",
+      "frames": 151,
+      "image_frames": [
+        151,
+        151
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_45.hdf5",
+      "frames": 207,
+      "image_frames": [
+        207,
+        207
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_46.hdf5",
+      "frames": 157,
+      "image_frames": [
+        157,
+        157
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_47.hdf5",
+      "frames": 155,
+      "image_frames": [
+        155,
+        155
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_48.hdf5",
+      "frames": 146,
+      "image_frames": [
+        146,
+        146
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_6.hdf5",
+      "frames": 148,
+      "image_frames": [
+        148,
+        148
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_7.hdf5",
+      "frames": 154,
+      "image_frames": [
+        154,
+        154
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_8.hdf5",
+      "frames": 150,
+      "image_frames": [
+        150,
+        150
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_butter_and_place_it_in_the_basket_demo/demo_9.hdf5",
+      "frames": 153,
+      "image_frames": [
+        153,
+        153
+      ],
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_0.hdf5",
+      "frames": 150,
+      "image_frames": [
+        150,
+        150
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_1.hdf5",
+      "frames": 131,
+      "image_frames": [
+        131,
+        131
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_10.hdf5",
+      "frames": 143,
+      "image_frames": [
+        143,
+        143
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_11.hdf5",
+      "frames": 143,
+      "image_frames": [
+        143,
+        143
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_12.hdf5",
+      "frames": 127,
+      "image_frames": [
+        127,
+        127
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_13.hdf5",
+      "frames": 135,
+      "image_frames": [
+        135,
+        135
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_14.hdf5",
+      "frames": 141,
+      "image_frames": [
+        141,
+        141
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_15.hdf5",
+      "frames": 138,
+      "image_frames": [
+        138,
+        138
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_16.hdf5",
+      "frames": 141,
+      "image_frames": [
+        141,
+        141
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_18.hdf5",
+      "frames": 148,
+      "image_frames": [
+        148,
+        148
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_19.hdf5",
+      "frames": 140,
+      "image_frames": [
+        140,
+        140
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_2.hdf5",
+      "frames": 143,
+      "image_frames": [
+        143,
+        143
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_20.hdf5",
+      "frames": 141,
+      "image_frames": [
+        141,
+        141
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_21.hdf5",
+      "frames": 137,
+      "image_frames": [
+        137,
+        137
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_22.hdf5",
+      "frames": 127,
+      "image_frames": [
+        127,
+        127
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_23.hdf5",
+      "frames": 141,
+      "image_frames": [
+        141,
+        141
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_24.hdf5",
+      "frames": 132,
+      "image_frames": [
+        132,
+        132
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_25.hdf5",
+      "frames": 132,
+      "image_frames": [
+        132,
+        132
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_27.hdf5",
+      "frames": 135,
+      "image_frames": [
+        135,
+        135
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_28.hdf5",
+      "frames": 131,
+      "image_frames": [
+        131,
+        131
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_29.hdf5",
+      "frames": 140,
+      "image_frames": [
+        140,
+        140
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_3.hdf5",
+      "frames": 137,
+      "image_frames": [
+        137,
+        137
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_30.hdf5",
+      "frames": 143,
+      "image_frames": [
+        143,
+        143
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_31.hdf5",
+      "frames": 196,
+      "image_frames": [
+        196,
+        196
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_32.hdf5",
+      "frames": 175,
+      "image_frames": [
+        175,
+        175
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_33.hdf5",
+      "frames": 168,
+      "image_frames": [
+        168,
+        168
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_34.hdf5",
+      "frames": 139,
+      "image_frames": [
+        139,
+        139
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_35.hdf5",
+      "frames": 164,
+      "image_frames": [
+        164,
+        164
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_36.hdf5",
+      "frames": 126,
+      "image_frames": [
+        126,
+        126
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_37.hdf5",
+      "frames": 156,
+      "image_frames": [
+        156,
+        156
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_39.hdf5",
+      "frames": 138,
+      "image_frames": [
+        138,
+        138
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_4.hdf5",
+      "frames": 161,
+      "image_frames": [
+        161,
+        161
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_40.hdf5",
+      "frames": 130,
+      "image_frames": [
+        130,
+        130
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_41.hdf5",
+      "frames": 130,
+      "image_frames": [
+        130,
+        130
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_43.hdf5",
+      "frames": 133,
+      "image_frames": [
+        133,
+        133
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_44.hdf5",
+      "frames": 146,
+      "image_frames": [
+        146,
+        146
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_45.hdf5",
+      "frames": 139,
+      "image_frames": [
+        139,
+        139
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_46.hdf5",
+      "frames": 129,
+      "image_frames": [
+        129,
+        129
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_47.hdf5",
+      "frames": 139,
+      "image_frames": [
+        139,
+        139
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_49.hdf5",
+      "frames": 141,
+      "image_frames": [
+        141,
+        141
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_5.hdf5",
+      "frames": 175,
+      "image_frames": [
+        175,
+        175
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_6.hdf5",
+      "frames": 143,
+      "image_frames": [
+        143,
+        143
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_7.hdf5",
+      "frames": 150,
+      "image_frames": [
+        150,
+        150
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_9.hdf5",
+      "frames": 139,
+      "image_frames": [
+        139,
+        139
+      ],
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_0.hdf5",
+      "frames": 132,
+      "image_frames": [
+        132,
+        132
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_1.hdf5",
+      "frames": 160,
+      "image_frames": [
+        160,
+        160
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_10.hdf5",
+      "frames": 177,
+      "image_frames": [
+        177,
+        177
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_11.hdf5",
+      "frames": 132,
+      "image_frames": [
+        132,
+        132
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_12.hdf5",
+      "frames": 136,
+      "image_frames": [
+        136,
+        136
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_13.hdf5",
+      "frames": 135,
+      "image_frames": [
+        135,
+        135
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_14.hdf5",
+      "frames": 183,
+      "image_frames": [
+        183,
+        183
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_15.hdf5",
+      "frames": 146,
+      "image_frames": [
+        146,
+        146
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_16.hdf5",
+      "frames": 142,
+      "image_frames": [
+        142,
+        142
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_17.hdf5",
+      "frames": 145,
+      "image_frames": [
+        145,
+        145
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_18.hdf5",
+      "frames": 156,
+      "image_frames": [
+        156,
+        156
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_19.hdf5",
+      "frames": 150,
+      "image_frames": [
+        150,
+        150
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_2.hdf5",
+      "frames": 127,
+      "image_frames": [
+        127,
+        127
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_20.hdf5",
+      "frames": 135,
+      "image_frames": [
+        135,
+        135
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_22.hdf5",
+      "frames": 180,
+      "image_frames": [
+        180,
+        180
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_25.hdf5",
+      "frames": 131,
+      "image_frames": [
+        131,
+        131
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_26.hdf5",
+      "frames": 161,
+      "image_frames": [
+        161,
+        161
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_27.hdf5",
+      "frames": 130,
+      "image_frames": [
+        130,
+        130
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_28.hdf5",
+      "frames": 120,
+      "image_frames": [
+        120,
+        120
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_29.hdf5",
+      "frames": 157,
+      "image_frames": [
+        157,
+        157
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_31.hdf5",
+      "frames": 129,
+      "image_frames": [
+        129,
+        129
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_32.hdf5",
+      "frames": 148,
+      "image_frames": [
+        148,
+        148
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_34.hdf5",
+      "frames": 140,
+      "image_frames": [
+        140,
+        140
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_35.hdf5",
+      "frames": 137,
+      "image_frames": [
+        137,
+        137
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_37.hdf5",
+      "frames": 165,
+      "image_frames": [
+        165,
+        165
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_38.hdf5",
+      "frames": 157,
+      "image_frames": [
+        157,
+        157
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_39.hdf5",
+      "frames": 133,
+      "image_frames": [
+        133,
+        133
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_4.hdf5",
+      "frames": 133,
+      "image_frames": [
+        133,
+        133
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_40.hdf5",
+      "frames": 162,
+      "image_frames": [
+        162,
+        162
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_41.hdf5",
+      "frames": 137,
+      "image_frames": [
+        137,
+        137
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_43.hdf5",
+      "frames": 175,
+      "image_frames": [
+        175,
+        175
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_44.hdf5",
+      "frames": 130,
+      "image_frames": [
+        130,
+        130
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_45.hdf5",
+      "frames": 147,
+      "image_frames": [
+        147,
+        147
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_46.hdf5",
+      "frames": 149,
+      "image_frames": [
+        149,
+        149
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_47.hdf5",
+      "frames": 126,
+      "image_frames": [
+        126,
+        126
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_48.hdf5",
+      "frames": 133,
+      "image_frames": [
+        133,
+        133
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_49.hdf5",
+      "frames": 136,
+      "image_frames": [
+        136,
+        136
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_5.hdf5",
+      "frames": 175,
+      "image_frames": [
+        175,
+        175
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_6.hdf5",
+      "frames": 139,
+      "image_frames": [
+        139,
+        139
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_7.hdf5",
+      "frames": 133,
+      "image_frames": [
+        133,
+        133
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_8.hdf5",
+      "frames": 142,
+      "image_frames": [
+        142,
+        142
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    {
+      "path": "robot_data/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo/demo_9.hdf5",
+      "frames": 136,
+      "image_frames": [
+        136,
+        136
+      ],
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    }
+  ],
+  "tasks": {
+    "pick_up_the_butter_and_place_it_in_the_basket_demo": {
+      "train": 36,
+      "val": 9
+    },
+    "pick_up_the_milk_and_place_it_in_the_basket_demo": {
+      "train": 35,
+      "val": 9
+    },
+    "pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo": {
+      "train": 34,
+      "val": 8
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "adapter": null,
+  "weight_sha256": "433acffc992f457b1737d35ae20f81a895521f38eadaf03c736b6c0b0af1c93e",
+  "tasks": [
+    "milk",
+    "tomato_sauce",
+    "butter"
+  ],
+  "horizon": 800,
+  "action_chunk": 30,
+  "denoise_steps": 10,
+  "warmup_steps": 10,
+  "seed": "42 + 1000 * task_id + episode",
+  "initial_states": "benchmark indices 0 .. episodes-1",
+  "mujoco": "3.2.7",
+  "robosuite": "1.4.0"
+}

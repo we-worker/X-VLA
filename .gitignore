@@ -217,3 +217,26 @@ runnings/*
 logs/
 metas/
 demo.ipynb
+
+# Local dependencies, training data, and run products. Only selected, verified
+# reports and LoRA artifacts are explicitly tracked.
+/.venv/
+/.cache/
+/tmp/
+/LIBERO/
+/X-VLA/
+/models/X-VLA-Pt/
+/robot_data/
+/configs/libero/config.yaml
+/outputs/
+/reports/*.npz
+/reports/*.png
+/reports/*_sim/*.mp4
+/reports/asset_status.json
+/reports/progress.json
+/reports/*_rerun*/
+/reports/*_rerun*.*
+*.aria2
+*.hdf5
+*.safetensors
+*.pt

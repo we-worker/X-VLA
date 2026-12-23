@@ -1,0 +1,8 @@
+{
+  "file": "models/X-VLA-Pt/model.safetensors",
+  "size": 3519068172,
+  "sha256": "433acffc992f457b1737d35ae20f81a895521f38eadaf03c736b6c0b0af1c93e",
+  "verified": true,
+  "source": "user-provided model.safetensors222; atomically replaced duplicate downloaded base weight",
+  "verified_at": "2026-12-11 21:58:55 +0800"
+}

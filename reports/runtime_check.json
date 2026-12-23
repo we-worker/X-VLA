@@ -1,0 +1,19 @@
+{
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "bf16_matmul": "passed",
+  "upstream_dataloader_equivalence": "first 4 samples bit-identical (images, mask, action, proprio, domain)",
+  "libero": "env reset + EGL render + 3 simulation steps passed",
+  "mujoco": "3.2.7",
+  "robosuite": "1.4.0",
+  "batch8_bf16_backward": "passed with untrained architecture; no saved random checkpoint",
+  "trainable_parameters": 11868760,
+  "total_parameters": 891351216,
+  "architecture_peak_memory_gb": 15.9447,
+  "benchmark_initial_state": "loaded and environment reset passed"
+}

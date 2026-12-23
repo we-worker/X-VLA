@@ -1,0 +1,19 @@
+{
+  "dataset_name": "libero",
+  "language_instruction_key": "language_instruction",
+  "observation_key": [
+    "observation/third_image",
+    "observation/wrist_image"
+  ],
+  "datalist": [
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_13.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_30.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_22.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_28.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_37.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_23.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_41.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_15.hdf5",
+    "robot_data/libero_object/pick_up_the_milk_and_place_it_in_the_basket_demo/demo_24.hdf5"
+  ]
+}

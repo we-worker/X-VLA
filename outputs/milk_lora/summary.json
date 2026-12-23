@@ -1,0 +1,16 @@
+{
+  "completed_steps": 500,
+  "best_val_loss": 0.846216993406415,
+  "wall_seconds": 71.25649987300858,
+  "train_compute_seconds": 68.46006630582269,
+  "peak_memory_gb": 16.079625216,
+  "trainable_parameters": 11868760,
+  "total_parameters": 891351216,
+  "trainable_percent": 1.3315469578043408,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "rank": 8,
+  "alpha": 16,
+  "precision": "bf16 autocast, fp32 optimizer weights"
+}

@@ -1,0 +1,38 @@
+{
+  "adapter": null,
+  "validation_trajectories": 26,
+  "frames_per_trajectory": 8,
+  "training_objective": {
+    "position_loss": 42.34622030991774,
+    "rotate6D_loss": 4.709904441466699,
+    "gripper_loss": 0.597432941198349,
+    "loss_total": 47.65355769258279,
+    "samples": 208
+  },
+  "action_generation_seed": 2026,
+  "denoise_steps": 10,
+  "xyz_metric": "Mean per-window component RMSE, then macro average across tasks (meters).",
+  "per_task_generated_action": {
+    "pick up the butter and place it in the basket": {
+      "xyz_rmse_m": 0.2106530905390779,
+      "rotation6d_rmse": 0.6915665492415428,
+      "gripper_accuracy": 0.46666666666666656
+    },
+    "pick up the milk and place it in the basket": {
+      "xyz_rmse_m": 0.1978490756203731,
+      "rotation6d_rmse": 0.707163961397277,
+      "gripper_accuracy": 0.40601851851851856
+    },
+    "pick up the tomato sauce and place it in the basket": {
+      "xyz_rmse_m": 0.18082951323594898,
+      "rotation6d_rmse": 0.6275259274989367,
+      "gripper_accuracy": 0.559375
+    }
+  },
+  "macro_generated_action": {
+    "xyz_rmse_m": 0.1964438931318,
+    "rotation6d_rmse": 0.6754188127125854,
+    "gripper_accuracy": 0.47735339506172836
+  },
+  "note": "Offline generated-action errors on held-out expert observations; not task success rates."
+}

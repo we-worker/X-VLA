@@ -1,0 +1,17 @@
+{
+  "adapter": "outputs/three_lora/best",
+  "weight_sha256": "f849e3d2f0d3125ba61dbfa4ad1f374bf34ef7298a7addf14fed97d6fbe2821e",
+  "tasks": [
+    "milk",
+    "tomato_sauce",
+    "butter"
+  ],
+  "horizon": 800,
+  "action_chunk": 30,
+  "denoise_steps": 10,
+  "warmup_steps": 10,
+  "seed": "42 + 1000 * task_id + episode",
+  "initial_states": "benchmark indices 0 .. episodes-1",
+  "mujoco": "3.2.7",
+  "robosuite": "1.4.0"
+}

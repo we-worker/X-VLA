@@ -1,0 +1,38 @@
+{
+  "adapter": "outputs/three_lora/latest",
+  "validation_trajectories": 26,
+  "frames_per_trajectory": 8,
+  "training_objective": {
+    "position_loss": 0.24070281979556268,
+    "rotate6D_loss": 0.024893936450378254,
+    "gripper_loss": 0.07743601035326719,
+    "loss_total": 0.3430327665992081,
+    "samples": 208
+  },
+  "action_generation_seed": 2026,
+  "denoise_steps": 10,
+  "xyz_metric": "Mean per-window component RMSE, then macro average across tasks (meters).",
+  "per_task_generated_action": {
+    "pick up the butter and place it in the basket": {
+      "xyz_rmse_m": 0.019734125493818686,
+      "rotation6d_rmse": 0.05029471914490892,
+      "gripper_accuracy": 0.9592592592592593
+    },
+    "pick up the milk and place it in the basket": {
+      "xyz_rmse_m": 0.02078932584522085,
+      "rotation6d_rmse": 0.04487318330858317,
+      "gripper_accuracy": 0.9050925925925924
+    },
+    "pick up the tomato sauce and place it in the basket": {
+      "xyz_rmse_m": 0.015127381899219472,
+      "rotation6d_rmse": 0.04801345698069781,
+      "gripper_accuracy": 0.9557291666666667
+    }
+  },
+  "macro_generated_action": {
+    "xyz_rmse_m": 0.018550277746086336,
+    "rotation6d_rmse": 0.047727119811396636,
+    "gripper_accuracy": 0.9400270061728394
+  },
+  "note": "Offline generated-action errors on held-out expert observations; not task success rates."
+}

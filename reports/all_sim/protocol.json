@@ -1,0 +1,15 @@
+{
+  "adapter": "outputs/all_lora/best",
+  "weight_sha256": "5c7b089ce7c430f56bddcb0658402319b95b72e6d26bf249f0e9c87770a33675",
+  "tasks": [
+    "all"
+  ],
+  "horizon": 800,
+  "action_chunk": 30,
+  "denoise_steps": 10,
+  "warmup_steps": 10,
+  "seed": "42 + 1000 * task_id + episode",
+  "initial_states": "benchmark indices 0 .. episodes-1",
+  "mujoco": "3.2.7",
+  "robosuite": "1.4.0"
+}

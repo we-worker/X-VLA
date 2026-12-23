@@ -1,0 +1,73 @@
+{
+  "adapter": "outputs/all_lora/latest",
+  "validation_trajectories": 90,
+  "frames_per_trajectory": 8,
+  "training_objective": {
+    "position_loss": 0.1836389457186063,
+    "rotate6D_loss": 0.019916608857197895,
+    "gripper_loss": 0.06881608170353704,
+    "loss_total": 0.27237163627934124,
+    "samples": 720
+  },
+  "action_generation_seed": 2026,
+  "denoise_steps": 10,
+  "xyz_metric": "Mean per-window component RMSE, then macro average across tasks (meters).",
+  "per_task_generated_action": {
+    "pick up the alphabet soup and place it in the basket": {
+      "xyz_rmse_m": 0.01681477143817271,
+      "rotation6d_rmse": 0.039050548997086786,
+      "gripper_accuracy": 0.9666666666666666
+    },
+    "pick up the bbq sauce and place it in the basket": {
+      "xyz_rmse_m": 0.01617682799567572,
+      "rotation6d_rmse": 0.04347936591754357,
+      "gripper_accuracy": 0.9143518518518517
+    },
+    "pick up the butter and place it in the basket": {
+      "xyz_rmse_m": 0.01758250777169855,
+      "rotation6d_rmse": 0.04828839684422645,
+      "gripper_accuracy": 0.963888888888889
+    },
+    "pick up the chocolate pudding and place it in the basket": {
+      "xyz_rmse_m": 0.016484877583570777,
+      "rotation6d_rmse": 0.047663192579057066,
+      "gripper_accuracy": 0.97625
+    },
+    "pick up the cream cheese and place it in the basket": {
+      "xyz_rmse_m": 0.01664167584385723,
+      "rotation6d_rmse": 0.03590743539906624,
+      "gripper_accuracy": 0.9398148148148149
+    },
+    "pick up the ketchup and place it in the basket": {
+      "xyz_rmse_m": 0.014571162710328482,
+      "rotation6d_rmse": 0.04253669005508224,
+      "gripper_accuracy": 0.975462962962963
+    },
+    "pick up the milk and place it in the basket": {
+      "xyz_rmse_m": 0.02097258044199811,
+      "rotation6d_rmse": 0.041239263541582555,
+      "gripper_accuracy": 0.9157407407407407
+    },
+    "pick up the orange juice and place it in the basket": {
+      "xyz_rmse_m": 0.01597937930556428,
+      "rotation6d_rmse": 0.040835778849820294,
+      "gripper_accuracy": 0.9222222222222223
+    },
+    "pick up the salad dressing and place it in the basket": {
+      "xyz_rmse_m": 0.019322499251251832,
+      "rotation6d_rmse": 0.03534865468585243,
+      "gripper_accuracy": 0.927314814814815
+    },
+    "pick up the tomato sauce and place it in the basket": {
+      "xyz_rmse_m": 0.015508377902733628,
+      "rotation6d_rmse": 0.04591248565702699,
+      "gripper_accuracy": 0.9609375
+    }
+  },
+  "macro_generated_action": {
+    "xyz_rmse_m": 0.017005466024485133,
+    "rotation6d_rmse": 0.04202618125263446,
+    "gripper_accuracy": 0.9462650462962964
+  },
+  "note": "Offline generated-action errors on held-out expert observations; not task success rates."
+}

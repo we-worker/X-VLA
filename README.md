@@ -1,342 +1,132 @@
+# X-VLA 家庭物品抓取入篮 LoRA 微调
 
+使用官方 X-VLA-Pt 0.88B 权重与 LIBERO-Object 的完整演示轨迹，按语言指令学习绝对末端执行器动作。原项目说明见 [上游 README](README.upstream.md)。
 
-# 🤖 X-VLA: Soft-Prompted Transformer as a Scalable Cross-Embodiment Vision-Language-Action Model
+实测结果、数据划分、模型路径与成功率见 [实验报告](reports/RESULTS.md)。各实验的 `summary.json`、`verification.json` 和逐次仿真记录是原始依据。
 
-| 📄 **Paper** | 🌐 **Project Page** | 🤗 **Hugging Face** |
-| :---: | :---: | :---: |
-| [Read the Full Research](https://arxiv.org/pdf/2510.10274) | [Explore the Demos](https://thu-air-dream.github.io/X-VLA/) | [Access Models & Datasets](https://huggingface.co/collections/2toINF/x-vla) |
+## 十类任务权重与快速评估
 
+| LoRA 适配器 | 步数 | 验证损失 | LIBERO-Object 仿真 |
+| --- | ---: | ---: | ---: |
+| [最终权重](outputs/all_lora/latest) | 5000 | 0.2724 | 未评测 |
+| [推荐推理权重](outputs/all_lora/best) | 4500 | 0.2632 | 99/100 |
 
-## 🏆 Highlights & News
+两个目录均包含完整的 PEFT 适配器与配置。基础模型使用 `2toINF/X-VLA-Pt`，版本见 [下载清单](reports/download_manifest_both.json)。训练数据、优化器状态和单类、三类对照实验的权重保留在训练服务器上。仅运行仿真无需下载演示数据。
 
-### 🎉 Exciting News: X-VLA Accepted to ICLR 2026  
-We are thrilled to announce that **X-VLA has been accepted to ICLR 2026**.
-
-### 🚀 Now Supported in LeRobot  
-X-VLA is now natively integrated into the [LeRobot platform](https://huggingface.co/docs/lerobot/xvla).  
-Give it a try! We sincerely appreciate the support and collaboration from the Hugging Face team.
-
-### 🥇 Champion Winner at IROS 2025  
-X-VLA won **1st Place (Champion)** at the **AgiBot World Challenge**, held at **IROS 2025**.
-
-
----
-
-## 🧩 Overview
-
-Successful generalist **Vision–Language–Action (VLA)** models depend on scalable, cross-platform training across diverse robotic embodiments.  
-To leverage the heterogeneity of large-scale robot datasets, **X-VLA** introduces a **soft prompt** mechanism — embodiment-specific learnable embeddings that guide a unified Transformer backbone toward effective multi-domain policy learning.
-
-The resulting architecture — **X-VLA-0.9B** — achieves **state-of-the-art generalization** across six simulation platforms and three real-world robots, surpassing prior VLA approaches in dexterity, adaptability, and efficiency.
-
-https://github.com/user-attachments/assets/c047bac4-17c3-4d66-8036-badfab2b8c41
-
----
-
-## 🚀 Quick Start: Installation & Deployment
-
-### 1️⃣ Installation
+在 Linux 上准备 Python 3.12、uv、Git、patch、curl、aria2 和支持 CUDA 的显卡，然后在仓库根目录运行以下命令。
 
 ```bash
-# Clone the repository
-git clone https://github.com/2toinf/X-VLA.git
-cd X-VLA
+sha256sum -c outputs/all_lora/SHA256SUMS
+bash scripts/setup.sh
+source env.sh
+python scripts/download_assets.py --only model
+python scripts/evaluate_sim.py --adapter outputs/all_lora/best --tasks all --episodes 10 --output reports/all_rerun
 ```
+
+切换至最终权重时，将参数改为 `--adapter outputs/all_lora/latest --output reports/final_rerun`。安装脚本会获取固定版本的 LIBERO 并应用 PyTorch 兼容补丁。下文训练命令用于自行训练，请使用新的输出目录以保留已有权重。续训还需要本地训练生成的 `trainer_state.pt`。
+
+## 目录
+
+| 路径 | 内容 |
+| --- | --- |
+| `models/`、`datasets/` | 官方模型源码，保留原训练脚本作参考 |
+| `LIBERO/` | 官方仿真代码、资产与初始状态 |
+| `.venv/` | 独立 Python 环境 |
+| `.cache/`、`tmp/` | 可清理的安装与下载缓存 |
+| `models/X-VLA-Pt/` | 唯一一份预训练基础权重 |
+| `robot_data/libero_object/` | 官方转换好的 HDF5 演示 |
+| `configs/` | 按完整轨迹划分的训练和验证索引 |
+| `scripts/` | 本项目的数据审计、LoRA 训练、离线和仿真评估 |
+| `outputs/` | 各实验 LoRA、指标、TensorBoard 和学习曲线 |
+| `reports/` | 数据哈希清单、硬件验证与最终报告 |
+| `logs/` | 当前任务日志 |
+
+## 环境与下载
+
+本机为 RTX PRO 6000 Blackwell 96GB，使用 PyTorch 2.8.0 + CUDA 12.8、Python 3.12。CUDA 驱动已预先安装；本项目不修改系统驱动。完整环境版本记录在 `requirements.lock.txt`。
 
 ```bash
-# Create and activate Conda environment
-conda create -n XVLA python=3.10 -y
-conda activate XVLA
-
-# Install dependencies
-pip install -r requirements.txt
+source env.sh
+# 默认 hf-mirror.com，Python 包默认使用清华镜像；全部位于本目录。
+python scripts/download_assets.py --only both --workers 4
+python scripts/prepare_data.py
 ```
 
-or 
+下载清单记录固定 revision、文件大小与上游 SHA256/git blob hash。断线后运行相同命令继续。
+
+遇到镜像 resolve 接口限流，可使用 LFS CDN；它通过镜像获取上游签名下载地址，并保留相同的哈希校验：
 
 ```bash
-conda env create -f environment.yml
-conda activate xvla-stable
+python scripts/download_assets.py --only data --all-tasks --workers 8 --transport lfs
 ```
 
-#### Run on Intel GPU (XPU)
+已校验的完整文件会跳过；不完整文件继续传输。不要同时运行两个下载器写入同一数据目录。
 
-X-VLA inference also runs on Intel GPUs (for example Arc Pro B60) through PyTorch's XPU backend. Install the XPU build of PyTorch first, then the rest of the requirements:
+## 训练
 
 ```bash
-conda create -n XVLA python=3.11 -y
-conda activate XVLA
-pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/xpu
-pip install -r requirements.txt
+source env.sh
+python scripts/train_lora.py --experiment three --steps 100 --batch-size 8 \
+  --warmup 10 --eval-interval 100 --output outputs/three_smoke
+python scripts/train_lora.py --experiment milk --steps 500 --batch-size 8 \
+  --warmup 50 --output outputs/milk_lora
+python scripts/train_lora.py --experiment three --steps 3000 --batch-size 8 \
+  --output outputs/three_lora
+# 从最后一次保存处恢复同一计划（steps、batch-size、seed 保持相同）
+python scripts/train_lora.py --experiment three --steps 3000 --batch-size 8 \
+  --resume outputs/three_lora/latest --output outputs/three_lora
 ```
 
-These versions were tested together on an Intel Arc Pro B60: Python 3.11, `torch 2.15.0+xpu` and `torchvision 0.29.2+xpu`. The `torch 2.15.0` XPU wheels need Python 3.11 or newer.
+LoRA 默认 rank 8、alpha 16，覆盖线性层，并训练 soft prompts 与动作 encoder/decoder。保留官方动作监督目标；这不是文本交叉熵训练。验证 loss 是动作训练目标，不能作为机器人任务成功率。验证使用每条完整保留轨迹上固定的 8 个时间点，评测时固定随机噪声。训练采样在任务、轨迹和时间点上分层平衡。
 
-Start the inference server on the XPU (`--device auto`, the default, also picks the XPU when no CUDA GPU is present):
+训练期间保存 `ckpt-N/`、`best/` 和带优化器/RNG 状态的 `latest/`。恢复后任务顺序可复现；多 worker 图像增强流受 worker 预取影响，不承诺逐比特相同。训练完成、重新加载评估通过后，删除 `ckpt-N/`，最终只保留最佳、最终及日志。基础权重不会复制到每个检查点。
+
+## 评估
 
 ```bash
-python -m deploy --model_path 2toINF/X-VLA-Libero --port 8000 --device xpu
+source env.sh
+python scripts/evaluate_offline.py --experiment three \
+  --adapter outputs/three_lora/best --output reports/three_offline.json
+python scripts/evaluate_sim.py --adapter outputs/three_lora/best \
+  --episodes 50 --output reports/three_sim
+python scripts/plot_results.py outputs/three_lora
+tensorboard --logdir outputs --host 127.0.0.1 --port 6007
 ```
 
-When you load the model from Python as in step 3, move it to the device first (`model = model.to("xpu")`); the `/act` endpoint then places every input on the model's device. Still CUDA only: the optional `flash_attention_2` path of the Florence-2 backbone (without `flash-attn` the backbone uses its standard attention, which runs on XPU), the training scripts, and the clients under `evaluation/simpler` and `evaluation/SoftFold-Agilex`, which call `.cuda()` directly.
+仿真采用官方初始状态、800 步上限、30 动作开放环执行、10 次去噪；每个任务最多保存一个成功和一个失败视频，逐次记录成功与失败。每个 episode 使用独立固定种子，断点恢复会校验模型哈希和协议。使用本目录已有评测输出时跳过已完成的 episode；完整重跑请选择新输出目录。MuJoCo 3.2.7 是为兼容本机 Python 3.12 选择的版本，与官方旧环境不同，结果需注明版本。基准初始状态可能与演示条件重叠，不能解释为未见场景或实机成功率。
 
----
-### 2️⃣ Deploying X-VLA for Inference
+数据中 JPEG 的颜色约定必须使用官方 `cv2.imdecode` 后直接转 PIL；不要额外交换通道。主相机训练和仿真保留原约定。LIBERO 的旋转 6D 是 `[旋转矩阵第一列, 第二列]`，与通用 handler 中交错排列的工具不同。`project_data.py` 已与官方加载器抽样逐比特比较。LIBERO 的初始状态加载显式使用 `weights_only=False`，仅用于本目录官方源代码附带的初始状态文件，以兼容 PyTorch 2.8。
 
-X-VLA adopts a **Server–Client** architecture to separate the model environment from simulation or robot-specific dependencies.
-This design avoids package conflicts and supports distributed inference across GPUs, SLURM clusters, or edge devices.
-
-#### 🧠 Available Pre-trained Models
-
-- [ ] We observed a slight performance drop (around 1% across different datasets) after converting our models to the HF format, and we’re actively investigating the cause.
-
-#### 🧠 About Libero Setup and Evaluation
-
-- [x] For questions about converting relative actions to absolute actions and our implementation, please first refer to issue [#2](https://github.com/2toinf/X-VLA/issues/2) and [#15](https://github.com/2toinf/X-VLA/issues/15). We have updated full preprocessing guidance [here](https://github.com/2toinf/X-VLA/blob/main/evaluation/libero/preprocess.md).
-
-#### 🔥 Update: We have released the LoRA fine-tuning code, along with checkpoints and the associated inference code.
-
-| Model ID                                                                                           | Embodiment        | Description                                                                                     |   Performance   | Evaluation Guidance |
-| :------------------------------------------------------------------------------------------------- | :---------------- | :---------------------------------------------------------------------------------------------- | :--------------: | :-----------------: |
-| [`2toINF/X-VLA-Pt`](https://huggingface.co/2toINF/X-VLA-Pt)                                        | Foundation        | Pretrained on large-scale heterogeneous robot–vision–language datasets for general transfer.     | —                | —                   |
-| [`2toINF/X-VLA-AgiWorld-Challenge`](https://huggingface.co/2toINF/X-VLA-AgiWorld-Challenge)        | Agibot-G1          | Fine-tuned for AgiWorld Challenge.       | **Champion🥇**        | -  |
-| [`2toINF/X-VLA-Calvin-ABC_D`](https://huggingface.co/2toINF/X-VLA-Calvin-ABC_D)                    | Franka     | Fine-tuned on CALVIN benchmark (ABC_D subset)              | **4.43**        | [Calvin Eval](evaluation/calvin/README.md)          |
-| [`2toINF/X-VLA-Google-Robot`](https://huggingface.co/2toINF/X-VLA-Google-Robot)                    | Google Robot      |  Fine-tuned on large-scale Google Robot dataset                | **83.5%(VM) 76.4%(VA)**        | [Simpler Eval](evaluation/simpler/README.md)   |
-| [`2toINF/X-VLA-Libero`](https://huggingface.co/2toINF/X-VLA-Libero)                                | Franka            | Fine-tuned on LIBERO benchmark                     | **98.1%**        | [LIBERO Eval](evaluation/libero/README.md)         |
-| [`2toINF/X-VLA-VLABench`](https://huggingface.co/2toINF/X-VLA-VLABench)                                | Franka            | Fine-tuned on VLABench benchmark                     | **51.1(score)**        | [VLABench Eval](evaluation/vlabench/README.md)        |
-| [`2toINF/X-VLA-RoboTwin2`](https://huggingface.co/2toINF/X-VLA-RoboTwin2)                          | Agilex        | Trained on RoboTwin2 dataset for dual-arm coordinated manipulation(50 demos for each task).                     | **70%**        |   [RoboTwin2.0 Eval](evaluation/robotwin-2.0/README.md)    |
-| [`2toINF/X-VLA-WidowX`](https://huggingface.co/2toINF/X-VLA-WidowX)                | WidowX  | Fine-tuned on BridgeDataV2 (Simpler benchmark).                                                  | **95.8%**        | [Simpler Eval](evaluation/simpler/README.md) |
-| [`2toINF/X-VLA-SoftFold`](https://huggingface.co/2toINF/X-VLA-SoftFold)                            | Agilex          | Fine-tuned on Soft-Fold Dataset. Specialized in deformable object manipulation (e.g., folding and cloth control).                 | cloth folding with a 100% success rate in 2 hours.  |  [SoftFold-Agilex](evaluation/SoftFold-Agilex/readme.md)   |
-| LoRA Adapters | ||  | |
-| [`2toINF/X-VLA-libero-spatial-peft`](https://huggingface.co/2toINF/X-VLA-libero-spatial-peft)                                | Franka            | Fine-tuned on LIBERO benchmark                     | **96.2%**        | [LIBERO Eval](evaluation/libero/README.md)         |
-| [`2toINF/X-VLA-libero-object-peft`](https://huggingface.co/2toINF/X-VLA-libero-object-peft)                                | Franka            | Fine-tuned on LIBERO benchmark                     | **96%**        | [LIBERO Eval](evaluation/libero/README.md)         |
-| [`2toINF/X-VLA-libero-goal-peft`](https://huggingface.co/2toINF/X-VLA-libero-goal-peft)                                | Franka            | Fine-tuned on LIBERO benchmark                     | **94.4%**        | [LIBERO Eval](evaluation/libero/README.md)         |
-| [`2toINF/X-VLA-libero-long-peft`](https://huggingface.co/2toINF/X-VLA-libero-long-peft)                                | Franka            | Fine-tuned on LIBERO benchmark                     | **83.2%**        | [LIBERO Eval](evaluation/libero/README.md)         |
-| [`2toINF/X-VLA-simpler-widowx-peft`](https://huggingface.co/2toINF/X-VLA-simpler-widowx-peft)                | WidowX  | Fine-tuned on BridgeDataV2 (Simpler benchmark).                                                  | **66.7%**        | [Simpler Eval](evaluation/simpler/README.md) |
-
----
-
-## 🧩 Notes
-
-- All models share a consistent architecture: `configuration_xvla.py`, `modeling_xvla.py`, and unified tokenizer (`tokenizer.json`).
-- The **X-VLA-Pt** model is the *foundation checkpoint*, trained across multiple robot domains.
-- Each embodiment is fine-tuned for its respective environment while retaining cross-embodiment alignment.
-- Evaluation scripts (in `evaluation/`) follow a standardized format for reproducible benchmarking.
-
----
-
-> 📊 Performance metrics follow standard evaluation protocols detailed in the [paper](https://arxiv.org/pdf/2510.10274).
-
----
-
-### 3️⃣ Launching the Inference Server
-
-```python
-from transformers import AutoModel, AutoProcessor
-import json_numpy
-
-# Load model and processor
-model = AutoModel.from_pretrained("2toINF/X-VLA-WidowX", trust_remote_code=True)
-processor = AutoProcessor.from_pretrained("2toINF/X-VLA-WidowX", trust_remote_code=True)
-
-# Start the inference server
-print("🚀 Starting X-VLA inference server...")
-model.run(processor, host="0.0.0.0", port=8000)
-```
-
-Once launched, the API endpoint is available at:
-
-```
-POST http://<server_ip>:8000/act
-```
-
----
-
-### 4️⃣ Client Interaction & Action Prediction
-
-The client communicates via HTTP POST, sending multimodal data (vision + language + proprioception) as a JSON payload.
-
-#### Payload Structure
-
-| Key                    | Type                      | Description                                           |
-| :--------------------- | :------------------------ | :---------------------------------------------------- |
-| `proprio`              | `json_numpy.dumps(array)` | Current proprioceptive state (e.g., joint positions). |
-| `language_instruction` | `str`                     | Task instruction (e.g., "Pick up the red block").     |
-| `image0`               | `json_numpy.dumps(array)` | Primary camera image (RGB).                           |
-| `image1`, `image2`     | *optional*                | Additional camera views if applicable.                |
-| `domain_id`            | `int`                     | Identifier for the current robotic embodiment/domain. |
-| `steps`                | `int`                     | denoising steps for flow-matching based generation (e.g., 10).         |
-
-#### Example Client Code
-
-```python
-import requests
-import numpy as np
-import json_numpy
-
-server_url = "http://localhost:8000/act"
-timeout = 5
-
-# Prepare inputs
-proprio = np.zeros(7, dtype=np.float32)
-image = np.zeros((256, 256, 3), dtype=np.uint8)
-instruction = "Move the gripper to the target position"
-
-payload = {
-    "proprio": json_numpy.dumps(proprio),
-    "language_instruction": instruction,
-    "image0": json_numpy.dumps(image),
-    "domain_id": 0,
-    "steps": 10
-}
-
-try:
-    response = requests.post(server_url, json=payload, timeout=timeout)
-    response.raise_for_status()
-    result = response.json()
-    actions = np.array(result["action"], dtype=np.float32)
-    print(f"✅ Received {actions.shape[0]} predicted actions.")
-except Exception as e:
-    print(f"⚠️ Request failed: {e}")
-    actions = np.zeros((30, 20), dtype=np.float32)
-```
-
-#### Expected Output
-
-```
-[Server] Model loaded successfully on cuda:0
-[Server] Listening on 0.0.0.0:8000
-[Client] Sending observation to server...
-✅ Received 30 predicted actions.
-```
-
----
-
-### 5️⃣ Standardized Control Interface: EE6D
-
-To ensure consistency across embodiments, **X-VLA** adopts a unified **EE6D (End-Effector 6D)** control space.
-
-| Component           | Specification                                                              | Notes                                         |
-| :------------------ | :------------------------------------------------------------------------- | :-------------------------------------------- |
-| **Proprio Input**   | Current EE6D pose (position + orientation)                                 | Must align with training-space normalization. |
-| **Action Output**   | Predicted target delta/absolute pose (EE6D)                                | Executed by downstream controller.            |
-| **Dimensionality**  | 20-D vector = 3 (EE Pos) + 6 (Rotation in 6D) + 1 (Gripper) + 10 (Padding) |                                               |
-| **Single-arm Case** | If only one arm exists, pad with zeros to maintain 20D vector.             |                                               |
-
-> ⚙️ **Reference Post-processing:**
->
-> ```python
-> from datasets.utils import rotate6d_to_xyz
-> action_final = np.concatenate([
->     action_pred[:3],
->     rotate6d_to_xyz(action_pred[3:9]),
->     np.array([1.0 if action_pred[9] > 0.5 else 0])
-> ])
-> ```
->
-> When feeding proprioception to the model, apply the **inverse transformation** accordingly.
-
----
-
-### 6️⃣ Reference Client Implementations
-
-Each released model includes a corresponding **reference client** under
-[`evaluation/<domain>/<robot>/client.py`](evaluation/) for reproducing exact deployment behaviors.
-We strongly recommend adapting from these clients when connecting to physical or simulated robots.
-
----
-
-### 7️⃣ SLURM & Cluster Deployment
-
-For large-scale or distributed training/deployment (e.g., HPC clusters, AgiBot nodes):
+## 扩展到 10 类
 
 ```bash
-python -m deploy --model_path /path/to/your/model
+source env.sh
+python scripts/download_assets.py --only data --all-tasks --workers 8 --transport lfs
+python scripts/prepare_data.py --all-tasks
+python scripts/train_lora.py --experiment all --steps 5000 --batch-size 8 \
+  --output outputs/all_lora
+python scripts/evaluate_sim.py --adapter outputs/all_lora/best --tasks all \
+  --episodes 10 --output reports/all_sim
 ```
 
-This script automatically detects SLURM environment variables, launches distributed servers, and writes connection metadata to `info.json`.
+单类、三类和十类使用不同数据范围，不能当作纯 LoRA 消融；若比较 rank 8/16，应固定训练数据、采样、步数和评测协议。
 
----
-
-## ⚙️ Training / Fine-tuning on Custom Data
-
-X-VLA supports fine-tuning on new demonstrations via a modular and extensible dataset interface.
-
-### Data Preparation Workflow
-
-1. **Prepare Meta JSONs** — each domain has a `meta.json` listing trajectory file paths.
-2. **Implement Custom Handler** — write a domain loader class with `iter_episode(traj_idx)` generator.
-3. **Register Domain** — update:
-
-   * `datasets/domain_handler/registry.py`
-   * `datasets/domain_config.py`
-
-### Example Handlers
-
-| Handler       | Dataset               | Description                               |
-| :------------ | :-------------------- | :---------------------------------------- |
-| `"lerobot"`   | Agibot-Beta           | Optimized for LEROBOT format              |
-| `"h5py"`      | RoboMind / Simulation | Efficient loading from `.h5` trajectories |
-| `"scattered"` | AGIWorld              | Handles scattered trajectory storage      |
-
----
-
-### Launch Training with Accelerate
+## 磁盘管理
 
 ```bash
-accelerate launch \
-    --mixed_precision bf16 \
-    train.py \
-    --models '2toINF/X-VLA-Pt' \
-    --train_metas_path /path/to/meta_files.json \
-    --learning_rate 1e-4 \
-    --learning_coef 0.1 \
-    --iters 50000 \
-    --freeze_steps 1000 \
-    --warmup_steps 2000
+python scripts/check_storage.py
+# 训练结束且最佳/最终模型重新加载评估后：
+python scripts/verify_run.py outputs/three_lora
+python scripts/check_storage.py --prune-checked-run outputs/three_lora
 ```
 
-| Argument             | Description                            |
-| :------------------- | :------------------------------------- |
-| `--models`           | Base model (e.g., `'2toINF/X-VLA-Pt'`) |
-| `--train_metas_path` | Path to meta JSON file(s)              |
-| `--batch_size`       | Batch size                             |
-| `--learning_rate`    | Base LR                                |
-| `--learning_coef`    | LR multiplier for soft prompts         |
-| `--iters`            | Total training iterations              |
-| `--freeze_steps`     | Steps to freeze backbone               |
-| `--warmup_steps`     | Warmup iterations                      |
+没有自动无限重试/无限训练的后台服务。最终保留 best/latest、恢复所需的优化器状态和实验记录，中间 ckpt-N 在校验后清除。评估视频仅保留每任务最多两个案例。安装结束可用 `uv cache prune --ci` 清理缓存；缓存与 `.venv` 原先共享硬链接，不能把两个目录显示的大小简单相加。
 
----
+## 官方来源
 
+- [X-VLA](https://github.com/2toinf/X-VLA)
+- [X-VLA-Pt](https://huggingface.co/2toINF/X-VLA-Pt)
+- [LIBERO 转换数据](https://huggingface.co/datasets/2toINF/Libero-XVLA-format)
+- [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)
 
-## 📚 Citation
-
-If you use X-VLA in your research, please cite:
-
-```bibtex
-@article{zheng2025x,
-  title   = {X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model},
-  author  = {Zheng, Jinliang and Li, Jianxiong and Wang, Zhihao and Liu, Dongxiu and Kang, Xirui
-             and Feng, Yuchun and Zheng, Yinan and Zou, Jiayin and Chen, Yilun and Zeng, Jia and others},
-  journal = {arXiv preprint arXiv:2510.10274},
-  year    = {2025}
-}
-```
-
----
-
-## 🪪 License
-
-This repository is licensed under the **Apache License 2.0**.
-You may freely use, modify, and distribute the code under the terms of the license.
-
-```
-Copyright 2025 2toINF (https://github.com/2toinf)
-Licensed under the Apache License, Version 2.0.
-```
-
----
-
-**Maintained by [2toINF](https://github.com/2toinf)**
-💬 Feedback, issues, and contributions are welcome via GitHub Discussions or Pull Requests.
+实验完成后以 `reports/RESULTS.md` 和各 run 的 `summary.json` 为准；README 中的命令与步数是配置说明，不代表已经完成的结果。

@@ -1,0 +1,15 @@
+{
+  "folder_bytes": {
+    ".venv": 8810868817,
+    ".cache": 33164657,
+    "models": 3521720635,
+    "robot_data": 2844877224,
+    "outputs": 572624828,
+    "tmp": 0,
+    "X-VLA": 100238272,
+    "LIBERO": 444000976
+  },
+  "unique_bytes": 16327495409,
+  "disk_free_bytes": 287777538048,
+  "note": "Hardlinked files counted once across folders; decimal GB."
+}

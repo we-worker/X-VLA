@@ -1,0 +1,15 @@
+{
+  "requested_total": 100,
+  "episodes_per_task": 10,
+  "selection_rule": "first ten benchmark initial states per task, episode indices 0..9",
+  "reused_primary_episodes": 50,
+  "additional_record_file": "additional_rollouts.jsonl",
+  "note": "Extra earlier rollouts excluded from the 100-episode primary result; retained only as raw evidence.",
+  "changed_at": "2026-12-11 23:32:21 +0800",
+  "additional_rollouts_deleted": 194,
+  "additional_record_file_deleted": true,
+  "cleanup_files_deleted": [
+    "reports/all_sim/additional_rollouts.jsonl",
+    "reports/all_sim/pick_up_the_cream_cheese_and_place_it_in_the_basket_ep30_failure.mp4"
+  ]
+}

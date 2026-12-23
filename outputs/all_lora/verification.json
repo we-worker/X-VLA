@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "checks": {
+    "best": {
+      "global_step": 4500,
+      "loss_total": 0.2632321494579729,
+      "samples": 720,
+      "adapter_sha256": "5c7b089ce7c430f56bddcb0658402319b95b72e6d26bf249f0e9c87770a33675",
+      "reload": "passed"
+    },
+    "latest": {
+      "global_step": 5000,
+      "loss_total": 0.27237163627934124,
+      "samples": 720,
+      "adapter_sha256": "b3a1889f330c7c5f9896bf529f3b1685045f478979fce260fc33197f9b56e25f",
+      "reload": "passed"
+    }
+  },
+  "optimizer_state": "present",
+  "note": "Best and final adapters reloaded against local base; fixed held-out loss reproduced within 1e-4."
+}

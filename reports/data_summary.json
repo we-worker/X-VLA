@@ -1,0 +1,49 @@
+{
+  "total_trajectories": 451,
+  "train": 361,
+  "val": 90,
+  "tasks": {
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket_demo": {
+      "train": 34,
+      "val": 9
+    },
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket_demo": {
+      "train": 37,
+      "val": 9
+    },
+    "pick_up_the_butter_and_place_it_in_the_basket_demo": {
+      "train": 36,
+      "val": 9
+    },
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket_demo": {
+      "train": 40,
+      "val": 10
+    },
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket_demo": {
+      "train": 36,
+      "val": 9
+    },
+    "pick_up_the_ketchup_and_place_it_in_the_basket_demo": {
+      "train": 35,
+      "val": 9
+    },
+    "pick_up_the_milk_and_place_it_in_the_basket_demo": {
+      "train": 35,
+      "val": 9
+    },
+    "pick_up_the_orange_juice_and_place_it_in_the_basket_demo": {
+      "train": 36,
+      "val": 9
+    },
+    "pick_up_the_salad_dressing_and_place_it_in_the_basket_demo": {
+      "train": 38,
+      "val": 9
+    },
+    "pick_up_the_tomato_sauce_and_place_it_in_the_basket_demo": {
+      "train": 34,
+      "val": 8
+    }
+  },
+  "split_unit": "complete trajectory",
+  "seed": 42
+}
